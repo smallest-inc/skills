@@ -51,7 +51,7 @@ wss://api.smallest.ai/waves/v1/s2s?model=hydra-v1.1&api_key=<SMALLEST_API_KEY>
 | Field | Notes |
 |---|---|
 | `instructions` | System prompt — see [prompting guide](https://docs.smallest.ai/waves/documentation/speech-to-speech-hydra/prompting-voice-agents) |
-| `voice` | A hydra-v1.1 voice, such as `aria`, `maya`, `zoe`, `kai`, `sterling` or `marin`. The server's error for an unknown voice lists every accepted voice. |
+| `voice` | One of the 19 hydra-v1.1 voices: `zoe`, `maya`, `elena`, `ivy`, `grace`, `alex`, `aria`, `leo`, `sam`, `kai`, plus British English `arabella`, `cressida`, `elowen`, `sophie`, `callum`, `caspian`, `cormac`, `everett`, `rupert`. Don't use the hydra-1.0 voice names (such as `sterling`, `brooks`, `vaughn`): hydra-v1.1 accepts them today but plays `zoe`, and they are due to be refused. |
 | `tools` | OpenAI-style function schemas |
 | `generate_initial_response` | `true` = model speaks first |
 
