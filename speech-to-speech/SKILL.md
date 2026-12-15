@@ -18,10 +18,10 @@ Hydra is a **realtime, full-duplex speech-to-speech model**: stream microphone a
 ## Endpoint
 
 ```
-wss://api.smallest.ai/waves/v1/s2s?model=hydra&api_key=<SMALLEST_API_KEY>
+wss://api.smallest.ai/waves/v1/s2s?model=hydra-v1.1&api_key=<SMALLEST_API_KEY>
 ```
 
-- `model=hydra` is required. All frames are **JSON text frames** (UTF-8) — binary frames are not used.
+- `model=hydra-v1.1` is required. hydra-1.0 (`model=hydra`, `model=hydra-v1.0`) is retired: those values, and a missing `model`, are refused with an `error` frame (`code: "model_deprecated"`) and close code `1008`. All frames are **JSON text frames** (UTF-8) — binary frames are not used.
 - Auth happens at the handshake: a bad key returns **HTTP 401 before the socket opens** (no close code to catch).
 - **Browser apps: never ship the raw key** — mint a short-lived token server-side.
 - Idle timeout: ~30 seconds without audio.
@@ -41,7 +41,7 @@ wss://api.smallest.ai/waves/v1/s2s?model=hydra&api_key=<SMALLEST_API_KEY>
   "type": "session.configure",
   "session": {
     "instructions": "You are a warm, concise voice assistant. Reply in one short sentence.",
-    "voice": "wren",
+    "voice": "aria",
     "tools": [],
     "generate_initial_response": false
   }
@@ -51,7 +51,7 @@ wss://api.smallest.ai/waves/v1/s2s?model=hydra&api_key=<SMALLEST_API_KEY>
 | Field | Notes |
 |---|---|
 | `instructions` | System prompt — see [prompting guide](https://docs.smallest.ai/waves/documentation/speech-to-speech-hydra/prompting-voice-agents) |
-| `voice` | `wren`, `sloane`, `marlowe`, `reed`, `knox`, `tate` |
+| `voice` | A hydra-v1.1 voice, such as `aria`, `maya`, `zoe`, `kai`, `sterling` or `marin`. The server's error for an unknown voice lists every accepted voice. |
 | `tools` | OpenAI-style function schemas |
 | `generate_initial_response` | `true` = model speaks first |
 
@@ -62,7 +62,7 @@ wss://api.smallest.ai/waves/v1/s2s?model=hydra&api_key=<SMALLEST_API_KEY>
 import asyncio, base64, json, os, wave
 import websockets
 
-URL = f"wss://api.smallest.ai/waves/v1/s2s?model=hydra&api_key={os.environ['SMALLEST_API_KEY']}"
+URL = f"wss://api.smallest.ai/waves/v1/s2s?model=hydra-v1.1&api_key={os.environ['SMALLEST_API_KEY']}"
 
 async def main():
     async with websockets.connect(URL, max_size=None) as ws:
@@ -71,7 +71,7 @@ async def main():
             if event["type"] == "session.created":
                 await ws.send(json.dumps({
                     "type": "session.configure",
-                    "session": {"instructions": "Be brief and friendly.", "voice": "wren"},
+                    "session": {"instructions": "Be brief and friendly.", "voice": "aria"},
                 }))
             elif event["type"] == "session.configured":
                 w = wave.open("input_16k_mono.wav", "rb")
@@ -95,12 +95,12 @@ asyncio.run(main())
 | Encoding | base64 inside `input_audio_buffer.append.audio` |
 | Chunk size | **20–40 ms** (640–1280 bytes) — smaller adds overhead, larger makes barge-in sluggish |
 
-Output sample rate is negotiated at handshake. Wrong format = `invalid_audio` errors or distorted playback. Browser mic wiring (AudioWorklet at 16 kHz): https://docs.smallest.ai/waves/documentation/speech-to-speech-hydra/audio-i-o
+Output is PCM16 at **24,000 Hz** by default; set `output_audio_sample_rate` (8,000–48,000) on `session.configure` to change it, and read the applied rate from `session.configured`. Wrong format = `invalid_audio` errors or distorted playback. Browser mic wiring (AudioWorklet at 16 kHz): https://docs.smallest.ai/waves/documentation/speech-to-speech-hydra/audio-i-o
 
 ## Critical gotchas
 
 - **`session.configure` silently ignores unknown fields** — a typo like `instuctions` ships the default persona with no error. Validate keys client-side. (`session.update` is stricter and rejects unknown fields.)
-- **Unknown `voice` values silently fall back to default** — validate against the six voices client-side.
+- **An unknown `voice` is rejected** with an `error` frame (`code: "invalid_request_error"`) that lists the accepted voices. Validate client-side.
 - **Mid-session updates**: only `tools` can change via `session.update`; persona, voice, and audio format are frozen at handshake — reconnect to change them.
 - **Handle interruption**: on `reason: "interrupted"`, stop playback immediately and discard buffered audio, or the user hears the model talk over them.
 
