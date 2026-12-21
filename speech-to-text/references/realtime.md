@@ -1,6 +1,6 @@
 # Pulse Real-time Transcription (WebSocket)
 
-64ms time-to-first-transcript. For live conversations, voice assistants, and streaming pipelines.
+Sub-100ms time-to-first-transcript at single concurrency (~300ms at 100 concurrent streams). For live conversations, voice assistants, and streaming pipelines.
 
 ## Endpoint
 
@@ -9,6 +9,15 @@ wss://api.smallest.ai/waves/v1/stt/live?model=pulse
 ```
 
 Common query parameters: `language`, `encoding` (e.g. `linear16`), `sample_rate` (e.g. `16000`), `word_timestamps`. Pulse Pro is **not** available on this endpoint (returns 400).
+
+### Region-pinned hosts
+
+A handful of language codes only run on a region-specific host instead of the global one above:
+
+| Languages | Host |
+|---|---|
+| `zh`, `yue`, `ja`, `ko`, `multi-asian` | `wss://api.us.smallest.ai/waves/v1/stt/live` |
+| `ta`, `te`, `kn`, `ml`, `indic`, `hi-dev` | `wss://api.india.smallest.ai/waves/v1/stt/live` |
 
 ## Connect
 
