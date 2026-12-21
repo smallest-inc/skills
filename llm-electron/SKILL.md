@@ -12,7 +12,7 @@ compatibility: Requires internet access and a Smallest AI API key (SMALLEST_API_
 
 # Smallest AI LLM (Electron)
 
-Electron is a **drop-in replacement for the OpenAI Chat Completions API** — same wire format, same SDKs. Sub-300ms time-to-first-token, 49,152-token combined context, 70 languages with first-class Indic support, automatic prefix caching. `electron` is available on all plans.
+Electron is a **drop-in replacement for the OpenAI Chat Completions API** — same wire format, same SDKs. Sub-300ms time-to-first-token, 49,152-token combined context, 70 languages with first-class Indic support, automatic prefix caching. Available on Enterprise plans — [contact sales](https://smallest.ai/book-a-demo) for access.
 
 > **Setup:** Requires `SMALLEST_API_KEY` — see the `setup-api-key` skill.
 
