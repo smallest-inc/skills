@@ -12,9 +12,18 @@ compatibility: Requires internet access and a Smallest AI API key (SMALLEST_API_
 
 # Smallest AI LLM (Electron)
 
-Electron is a **drop-in replacement for the OpenAI Chat Completions API** — same wire format, same SDKs. Sub-300ms time-to-first-token, 32K context, 70 languages with first-class Indic support, automatic prefix caching.
+Electron is a **drop-in replacement for the OpenAI Chat Completions API** — same wire format, same SDKs. Sub-300ms time-to-first-token, 49,152-token combined context, 70 languages with first-class Indic support, automatic prefix caching. Available on Enterprise plans — [contact sales](https://smallest.ai/book-a-demo) for access.
 
 > **Setup:** Requires `SMALLEST_API_KEY` — see the `setup-api-key` skill.
+
+## Models
+
+| `model` | Regions | Notes |
+|---|---|---|
+| `electron` (default) | India and USA | Use this everywhere unless you specifically need `electron-2.0` |
+| `electron-2.0` | India only | Scores #1 on latency/MTVA-Index on the open [MTVA-Bench](https://github.com/smallest-inc/mtva-bench) leaderboard. Returns `400` outside India unless requests are sent to `api.india.smallest.ai` |
+
+Both share the same endpoint, parameters, context window, and pricing.
 
 ## Quick Start — use the official OpenAI SDK
 
@@ -80,11 +89,11 @@ Change exactly three strings — everything else (streaming, tool calling, JSON 
 2. `api_key` → your Smallest AI key
 3. `model` → `"electron"`
 
-Side-by-side diff: https://docs.smallest.ai/waves/documentation/llm-electron/migrate-from-open-ai
+Side-by-side diff: https://docs.smallest.ai/models/llm/migrate-from-open-ai
 
 ## Streaming
 
-Set `"stream": true` for SSE token streaming — same wire format as OpenAI. **Always add `"stream_options": {"include_usage": true}`** so a final usage chunk reports exact tokens served, even if the client disconnects mid-stream.
+Set `"stream": true` for SSE token streaming — same wire format as OpenAI. **Always add `"stream_options": {"include_usage": true}`** so a final usage chunk reports exact tokens served, even if the client disconnects mid-stream. Add `"continuous_usage_stats": true` alongside it to get running token counts on every chunk instead of just the last one.
 
 ## Tool calling — the filler-phrase pattern
 
@@ -120,23 +129,25 @@ messages = [
 
 Never interpolate per-user values into the start of the system prompt — it breaks the cache for everyone. Audit cache hits via `usage.prompt_tokens_details.cached_tokens` in every response.
 
+Optionally pass `prompt_cache_key` — a string identifying one conversation — so every turn in that conversation reuses the same cache lineage. Create one key per conversation and never share it across conversations.
+
 ## Limits & gotchas
 
-- **Context**: 32,768 tokens combined input + output. Max 200 messages, 64 tools, 4 stop sequences per request.
+- **Context**: 49,152 tokens combined input + output. Max 500 messages, 64 tools, 4 stop sequences per request.
 - **Rejected with 400**: `n > 1` (make separate requests) and `prompt_logprobs`.
 - **`response_format`**: `{"type": "text"}` or `{"type": "json_object"}`.
-- **Rate limits**: Standard plan 10 RPM / 3 concurrent; Enterprise 200 RPM / 20 concurrent.
+- **Rate limits**: set per plan, not published as fixed tiers — going over returns `429`. [Contact sales](https://smallest.ai/book-a-demo) for your plan's limits.
 - **Debugging**: every response carries an `X-Request-Id` header — include it in support tickets.
 - Full parameter passthrough/rejection tables and OpenAI differences: [references/parameters.md](references/parameters.md)
 
 ## Building a full voice agent
 
 Electron pairs with Pulse (STT) and Lightning (TTS) for a complete voice agent on one API key — see the `speech-to-text` and `text-to-speech` skills, and the end-to-end cookbook:
-https://docs.smallest.ai/waves/documentation/cookbooks/voice-agent-electron-pulse-lightning
+https://docs.smallest.ai/models/cookbooks/voice-agent-electron-pulse-lightning
 
 ## Links
 
-- Overview: https://docs.smallest.ai/waves/documentation/llm-electron/overview
-- API reference: https://docs.smallest.ai/waves/api-reference/api-reference/llm-chat-completions/electron-chat-completions
-- Model card: https://docs.smallest.ai/waves/model-cards/llm/electron
-- Best practices: https://docs.smallest.ai/waves/documentation/llm-electron/best-practices
+- Overview: https://docs.smallest.ai/models/llm/overview
+- API reference: https://docs.smallest.ai/api-reference/models/llm-chat-completions/electron-chat-completions
+- Model card: https://docs.smallest.ai/model-cards/llm/electron
+- Best practices: https://docs.smallest.ai/models/llm/best-practices
