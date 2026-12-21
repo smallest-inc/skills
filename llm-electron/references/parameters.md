@@ -37,9 +37,9 @@ Unrecognized fields are accepted and forwarded; the model may ignore them.
 
 | Limit | Value |
 |---|---|
-| Messages per request | 200 |
+| Messages per request | 500 |
 | Tools per request | 64 |
-| Combined context (input + output) | 32,768 tokens |
+| Combined context (input + output) | 49,152 tokens |
 | Stop sequences | 4 |
 | top_logprobs | 20 |
 

@@ -52,5 +52,5 @@ if msg.tool_calls:
 ## Prompting guidance
 
 Full guidance on writing voice-agent system prompts (persona, length discipline, turn-taking):
-https://docs.smallest.ai/waves/documentation/llm-electron/tool-function-calling
-https://docs.smallest.ai/waves/documentation/llm-electron/best-practices
+https://docs.smallest.ai/models/llm/tool-function-calling
+https://docs.smallest.ai/models/llm/best-practices
