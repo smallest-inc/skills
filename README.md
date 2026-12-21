@@ -42,9 +42,9 @@ Get one at [app.smallest.ai/dashboard](https://app.smallest.ai/dashboard) → De
 
 ## SDKs & Integrations
 
-- **Python** — `pip install smallestai`
-- **JavaScript/TypeScript** — `npm install smallestai`
-- **Vercel AI SDK** — [smallest-ai-vercel-provider](https://github.com/smallest-inc/smallest-ai-vercel-provider)
+- **Python** — `pip install "smallestai>=5.2.0"`, `from smallestai import SmallestAI` — one client, `client.atoms` for Voice Agents and `client.waves` for Models (TTS/STT/LLM/S2S)
+- **JavaScript/TypeScript** — no official general-purpose SDK; the `smallestai` package on npm is a reserved, empty placeholder. Call the REST/WebSocket APIs directly, or use the Vercel AI SDK provider below
+- **Vercel AI SDK** — [smallest-ai-vercel-provider](https://github.com/smallest-inc/smallest-ai-vercel-provider) (`smallestai-vercel-provider` on npm)
 - **MCP server for voice agents** — `npx -y @developer-smallestai/smallest-mcp-server` (manage agents from Cursor/Claude): https://docs.smallest.ai/voice-agents/mcp/getting-started/manual-setup
 - Also: [LiveKit](https://docs.smallest.ai/integrations/agent-framework/live-kit), [Pipecat](https://docs.smallest.ai/integrations/agent-framework/pipecat), [n8n](https://docs.smallest.ai/integrations/automation/n-8-n), and [more](https://docs.smallest.ai/voice-agents/integrate/integrations)
 
