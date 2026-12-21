@@ -52,7 +52,7 @@ wss://api.smallest.ai/waves/v1/s2s?model=hydra-v1.1&api_key=<SMALLEST_API_KEY>
 
 | Field | Notes |
 |---|---|
-| `instructions` | System prompt — see [prompting guide](https://docs.smallest.ai/waves/documentation/speech-to-speech-hydra/prompting-voice-agents) |
+| `instructions` | System prompt — see [prompting guide](https://docs.smallest.ai/models/speech-to-speech/prompting-voice-agents) |
 | `voice` | See voice catalog below |
 | `output_audio_sample_rate` | `8000` \| `16000` \| `22050` \| `24000` \| `32000` \| `44100` \| `48000` — default `24000` |
 | `tools` | OpenAI-style function schemas |
@@ -68,7 +68,7 @@ Hydra v1.1 ships 19 voices:
 | British English (female) | `arabella`, `cressida`, `elowen`, `sophie` |
 | British English (male) | `callum`, `caspian`, `cormac`, `everett`, `rupert` |
 
-Full catalog with descriptions: https://docs.smallest.ai/waves/model-cards/speech-to-speech/hydra#voices
+Full catalog with descriptions: https://docs.smallest.ai/model-cards/speech-to-speech/hydra#voices
 
 ### Minimal Python client
 
@@ -112,7 +112,7 @@ asyncio.run(main())
 | Encoding | base64 inside `input_audio_buffer.append.audio` |
 | Chunk size | **320 frames / 20 ms** (640 bytes) per message — this is the documented recommendation, not just an upper bound |
 
-Output sample rate defaults to 24,000 Hz but is configurable via `output_audio_sample_rate` in `session.configure` (see table above) and echoed back in `session.configured`. Wrong input format = `invalid_audio` errors or distorted playback. Browser mic wiring (AudioWorklet at 16 kHz): https://docs.smallest.ai/waves/documentation/speech-to-speech-hydra/audio-i-o
+Output sample rate defaults to 24,000 Hz but is configurable via `output_audio_sample_rate` in `session.configure` (see table above) and echoed back in `session.configured`. Wrong input format = `invalid_audio` errors or distorted playback. Browser mic wiring (AudioWorklet at 16 kHz): https://docs.smallest.ai/models/speech-to-speech/audio-i-o
 
 ## Critical gotchas
 
@@ -143,16 +143,16 @@ if evt["type"] == "response.function_call_arguments.done":
     await ws.send(json.dumps({"type": "response.create"}))
 ```
 
-**Echo `call_id` exactly as the `.done` event gave it** — a result under any other id is never matched to the call. Full guide: https://docs.smallest.ai/waves/documentation/speech-to-speech-hydra/tool-calling
+**Echo `call_id` exactly as the `.done` event gave it** — a result under any other id is never matched to the call. Full guide: https://docs.smallest.ai/models/speech-to-speech/tool-calling
 
 ## Errors & reconnection
 
-Error frames are diagnostic — the session stays usable unless a close follows. Reference and reconnection strategy: https://docs.smallest.ai/waves/documentation/speech-to-speech-hydra/errors-reconnection
+Error frames are diagnostic — the session stays usable unless a close follows. Reference and reconnection strategy: https://docs.smallest.ai/models/speech-to-speech/errors-reconnection
 
 ## Links
 
-- Overview: https://docs.smallest.ai/waves/documentation/speech-to-speech-hydra/overview
-- Quickstart (browser reference client): https://docs.smallest.ai/waves/documentation/speech-to-speech-hydra/quickstart
-- Sessions: https://docs.smallest.ai/waves/documentation/speech-to-speech-hydra/managing-sessions
-- Turn detection & barge-in: https://docs.smallest.ai/waves/documentation/speech-to-speech-hydra/turn-detection-barge-in
-- Model card: https://docs.smallest.ai/waves/model-cards/speech-to-speech/hydra
+- Overview: https://docs.smallest.ai/models/speech-to-speech/overview
+- Quickstart (browser reference client): https://docs.smallest.ai/models/speech-to-speech/quickstart
+- Sessions: https://docs.smallest.ai/models/speech-to-speech/managing-sessions
+- Turn detection & barge-in: https://docs.smallest.ai/models/speech-to-speech/turn-detection-barge-in
+- Model card: https://docs.smallest.ai/model-cards/speech-to-speech/hydra

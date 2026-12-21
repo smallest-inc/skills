@@ -41,18 +41,18 @@ ws.onmessage = (event) => {
 };
 ```
 
-Python and browser examples: https://docs.smallest.ai/waves/documentation/speech-to-text-pulse/realtime-web-socket/code-examples
+Python and browser examples: https://docs.smallest.ai/models/speech-to-text/realtime-web-socket/code-examples
 
 ## Key docs
 
-- Quickstart: https://docs.smallest.ai/waves/documentation/speech-to-text-pulse/realtime-web-socket/quickstart
-- Response format: https://docs.smallest.ai/waves/documentation/speech-to-text-pulse/realtime-web-socket/response-format
-- Audio specifications: https://docs.smallest.ai/waves/documentation/speech-to-text-pulse/realtime-web-socket/audio-formats
-- Best practices (latency/accuracy tuning): https://docs.smallest.ai/waves/documentation/speech-to-text-pulse/realtime-web-socket/best-practices
+- Quickstart: https://docs.smallest.ai/models/speech-to-text/realtime-web-socket/quickstart
+- Response format: https://docs.smallest.ai/models/speech-to-text/realtime-web-socket/response-format
+- Audio specifications: https://docs.smallest.ai/models/speech-to-text/realtime-web-socket/audio-formats
+- Best practices (latency/accuracy tuning): https://docs.smallest.ai/models/speech-to-text/realtime-web-socket/best-practices
 
 ## Real-time-specific controls
 
-- **End-of-utterance timeout** — how long Pulse waits after speech stops before finalizing: https://docs.smallest.ai/waves/documentation/speech-to-text-pulse/features/end-of-utterance-timeout
-- **Finalize control** — manual finalization via `finalize_on_words` / `max_words`: https://docs.smallest.ai/waves/documentation/speech-to-text-pulse/features/finalize-control
-- **Punctuation formatting** in live transcripts: https://docs.smallest.ai/waves/documentation/speech-to-text-pulse/features/punctuation-formatting
-- **Inverse text normalization** (spoken → written form): https://docs.smallest.ai/waves/documentation/speech-to-text-pulse/features/inverse-text-normalization
+- **End-of-utterance timeout** — how long Pulse waits after speech stops before finalizing: https://docs.smallest.ai/models/speech-to-text/features/end-of-utterance-timeout
+- **Finalize control** — manual finalization via `finalize_on_words` / `max_words`: https://docs.smallest.ai/models/speech-to-text/features/finalize-control
+- **Punctuation formatting** in live transcripts: https://docs.smallest.ai/models/speech-to-text/features/punctuation-formatting
+- **Inverse text normalization** (spoken → written form): https://docs.smallest.ai/models/speech-to-text/features/inverse-text-normalization
