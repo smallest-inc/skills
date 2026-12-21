@@ -1,6 +1,6 @@
 ---
 name: speech-to-text
-description: Transcribe audio to text using Smallest AI's Pulse, Pulse 2.0, and Pulse Pro models.
+description: Transcribe audio to text using Smallest AI's Pulse, Pulse Pro, and Pulse 2.0 models.
   Use when transcribing audio files, call recordings, voicemails, or podcasts, building
   real-time transcription or voice assistants, or when speaker diarization, word timestamps,
   emotion detection, or PII redaction is needed. Pulse supports 30+ languages with sub-100ms TTFT
@@ -21,9 +21,9 @@ Transcribe pre-recorded audio over HTTP or live audio over WebSocket (sub-100ms 
 |---|---|---|---|
 | `pulse` | 34 languages + 5 regional aggregators (pre-recorded); 21 languages + 5 aggregators (streaming) — see [regional endpoints](#regional-endpoints) | HTTP + WebSocket streaming | Multilingual, real-time, audio-by-URL |
 | `pulse-pro` | English only | HTTP only (pre-recorded) | Maximum accuracy — tied #2 on the public Open ASR Leaderboard (5.42% avg WER), ahead of ElevenLabs Scribe v2, AssemblyAI Universal-3 Pro, and every Whisper variant |
-| `pulse-2.0` | English only, streaming | WebSocket streaming only | Built-in turn detection, emotion, and gender in the streaming response — **Enterprise plans only** |
+| `pulse-2` ("Pulse 2.0") | English only, streaming | WebSocket streaming only | Built-in turn detection, emotion, and gender in the streaming response — **Enterprise plans only** |
 
-**Choosing:** use `pulse-pro` for pre-recorded English files where accuracy matters most (call recordings, meetings, voicemail analytics); use `pulse` for live streaming, any non-English audio, or the audio-by-URL flow; use `pulse-2.0` (Enterprise) when you need built-in turn-detection/emotion/gender signals inline with the transcript stream. The `model` query parameter is **required** — requests without it return 400.
+**Choosing:** use `pulse-pro` for pre-recorded English files where accuracy matters most (call recordings, meetings, voicemail analytics); use `pulse` for live streaming, any non-English audio, or the audio-by-URL flow; use `pulse-2` (Enterprise) when you need built-in turn-detection/emotion/gender signals inline with the transcript stream. The `model` query parameter is **required** — requests without it return 400. Note the query value is `pulse-2`, not `pulse-2.0`.
 
 ## Quick Start — Pre-recorded (`POST /waves/v1/stt/`)
 
@@ -102,7 +102,7 @@ With `word_timestamps=true`, `words` contains per-word `{word, start, end}` entr
 
 ### Async via webhook (long files)
 
-Add `webhook_url=https://your.app/cb` (and optional `webhook_extra`) as a query param on `POST /waves/v1/stt/?model=pulse` or `?model=pulse-pro`. Returns `200 {"status": "processing", "request_id": "..."}` immediately; the webhook receives the full transcription. **Note:** with `pulse-pro`, webhook-mode audio is capped at **50 MB** (vs. 250 MB for a normal synchronous request), whether uploaded or fetched from a URL. Docs: https://docs.smallest.ai/waves/documentation/speech-to-text-pulse/pre-recorded/webhooks
+Add `webhook_url=https://your.app/cb` (and optional `webhook_extra`) as a query param on `POST /waves/v1/stt/?model=pulse` or `?model=pulse-pro`. Returns `200 {"status": "processing", "request_id": "..."}` immediately; the webhook receives the full transcription. **Note:** with `pulse-pro`, webhook-mode audio is capped at **50 MB** (vs. 250 MB for a normal synchronous request), whether uploaded or fetched from a URL. Docs: https://docs.smallest.ai/models/speech-to-text/pre-recorded/webhooks
 
 ## Real-time streaming (`WSS /waves/v1/stt/live`)
 
@@ -134,8 +134,8 @@ Speaker diarization, word timestamps, sentence-level utterances, emotion detecti
 - **Pulse Pro does not support audio-by-URL** — raw bytes only.
 - **Max payload: Pulse Pro caps at 250 MB** synchronously, dropping to **50 MB in webhook mode** (413 above those); Pulse has no documented hard file-size cap, only a 24-hour max transcription duration — compress to mono 16 kHz PCM if close to a limit; quality is unaffected.
 - **Some streaming languages require a region-pinned host** (`api.us.smallest.ai` or `api.india.smallest.ai`) — see [Regional endpoints](#regional-endpoints).
-- **`pulse-2.0` is Enterprise-only and streaming-only** — not available on the pre-recorded endpoint.
-- Supported formats and recommendations: https://docs.smallest.ai/waves/documentation/speech-to-text-pulse/pre-recorded/audio-formats
+- **`pulse-2` is Enterprise-only and streaming-only** — not available on the pre-recorded endpoint.
+- Supported formats and recommendations: https://docs.smallest.ai/models/speech-to-text/pre-recorded/audio-formats
 
 ## Error Handling
 
@@ -146,11 +146,11 @@ Speaker diarization, word timestamps, sentence-level utterances, emotion detecti
 | 413 | Payload too large | Stay under 250 MB; compress to mono 16 kHz |
 | 429 | Rate limited | Back off and retry |
 
-Full error reference: https://docs.smallest.ai/waves/documentation/troubleshooting/error-reference
+Full error reference: https://docs.smallest.ai/models/troubleshooting/error-reference
 
 ## Links
 
-- Overview: https://docs.smallest.ai/waves/documentation/speech-to-text-pulse/overview
-- API reference: https://docs.smallest.ai/waves/api-reference/api-reference/speech-to-text/transcribe
-- Cookbook: https://docs.smallest.ai/waves/documentation/cookbooks/speech-to-text
-- Model cards: https://docs.smallest.ai/waves/model-cards/speech-to-text/pulse and https://docs.smallest.ai/waves/model-cards/speech-to-text/pulse-pro
+- Overview: https://docs.smallest.ai/models/speech-to-text/overview
+- API reference: https://docs.smallest.ai/api-reference/models/speech-to-text/transcribe
+- Cookbook: https://docs.smallest.ai/models/cookbooks/speech-to-text
+- Model cards: https://docs.smallest.ai/model-cards/speech-to-text/pulse, https://docs.smallest.ai/model-cards/speech-to-text/pulse-pro, and https://docs.smallest.ai/model-cards/speech-to-text/pulse-2-0

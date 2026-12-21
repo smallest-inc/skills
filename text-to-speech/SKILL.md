@@ -160,7 +160,8 @@ Pass `model=lightning-v3.1-pro` when creating the clone. Older `lightning-v3.1` 
 | 429 | Rate limited | Retry with exponential backoff (start ~500ms, cap ~30s) |
 | 5xx | Server error | Retry with exponential backoff; include `x-request-id` if it persists |
 
-WebSocket connection-refusal codes: `402` out of credits, `404` invalid URL path, `410` retired model, `503` temporarily unavailable.
+**WebSocket connection-refusal codes** (before the socket opens): `402` out of credits, `404` invalid URL path, `410` retired model (response says which to use instead), `429` org already has max concurrent WS connections, `500` server error, `503` restarting/briefly unavailable.
+**WebSocket close codes** (after it opens): `1006` no close code — usually the idle timeout (default 60s for TTS); `1011` server error; `1012` server restarting for a deploy — reconnect immediately after the `server_shutdown` message.
 Full error reference: https://docs.smallest.ai/models/troubleshooting/error-reference
 
 ## Links
