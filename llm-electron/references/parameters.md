@@ -6,13 +6,14 @@ Endpoint: `POST https://api.smallest.ai/waves/v1/chat/completions` · `model: "e
 
 | Field | Notes |
 |---|---|
-| `model` | Must be `"electron"` |
-| `messages` | Roles: `system`, `user`, `assistant`, `tool`. **Max 200 per request** |
+| `model` | `"electron"` (default, India + USA) or `"electron-2.0"` (India only) |
+| `messages` | Roles: `system`, `user`, `assistant`, `tool`. **Max 500 per request** |
 | `temperature` | `0.0` and up |
 | `top_p` | `0.0`–`1.0` |
-| `max_tokens` | Combined input + output ceiling: **32,768 tokens** |
+| `max_tokens` | Combined input + output ceiling: **49,152 tokens** |
 | `stream` | SSE when `true` |
 | `stream_options.include_usage` | Strongly recommended with streaming — final usage chunk |
+| `stream_options.continuous_usage_stats` | With `include_usage: true`, reports running token counts on every chunk, not just the last |
 | `stop` | String or array (max 4) |
 | `seed` | Best-effort determinism |
 | `response_format` | `{"type":"text"}` (default) or `{"type":"json_object"}` |
@@ -21,6 +22,7 @@ Endpoint: `POST https://api.smallest.ai/waves/v1/chat/completions` · `model: "e
 | `logit_bias`, `logprobs`, `top_logprobs` | Standard (top_logprobs 0–20, requires logprobs) |
 | `presence_penalty`, `frequency_penalty` | `-2.0` to `2.0` |
 | `user` | Opaque identifier for your logs |
+| `prompt_cache_key` | String identifying one conversation, so every turn reuses the same cache lineage. One key per conversation — never shared across conversations |
 
 Unrecognized fields are accepted and forwarded; the model may ignore them.
 
@@ -54,18 +56,13 @@ Unrecognized fields are accepted and forwarded; the model may ignore them.
 | | OpenAI | Electron |
 |---|---|---|
 | Endpoint path | `/v1/chat/completions` | `/waves/v1/chat/completions` |
-| `model` | `"gpt-4o"` etc. | `"electron"` |
+| `model` | `"gpt-4o"` etc. | `"electron"` or `"electron-2.0"` (India only) |
 | Auth | `Bearer sk-…` (OpenAI key) | `Bearer` Smallest API key |
 | `n` | Up to 128 | Rejected (`n=1` only) |
 | `content` with tool calls | `null` | Often a filler phrase |
 
 ## Rate limits
 
-| Plan | RPM | Concurrent |
-|---|---|---|
-| Standard | 10 | 3 |
-| Enterprise | 200 | 20 |
+Not published as fixed numeric tiers — requests-per-minute and concurrency are capped per plan, and exceeding either returns `429`. [Contact sales](https://smallest.ai/book-a-demo) for your plan's limits.
 
-Higher limits: https://smallest.ai/contact
-
-Full reference: https://docs.smallest.ai/waves/documentation/llm-electron/supported-parameters
+Full reference: https://docs.smallest.ai/models/llm/supported-parameters
